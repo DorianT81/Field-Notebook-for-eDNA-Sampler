@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>FZ Solutions Field Notebook</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.11.1/jszip.min.js"></script>
+
+</head>
+<body>
+
+  <h1>FZ Solutions <br> Field Notebook</h1>
+
+  <div id="main-div">
+
+    <!-- HTML à mettre au début de #main-div -->
+    <div id="intro-text">
+      <h2>Welcome to the FZ Solutions Field Notebook!</h2>
+      <p>
+        This application helps you easily collect and organize field data. You can:
+      </p>
+      <ul>
+        <li>Record the <strong>exact location</strong> of your observations.</li>
+        <li>Take or select <strong>photos of the surroundings</strong>.</li>
+        <li>Log the <strong>number of samples</strong> and generate unique IDs for each.</li>
+        <li>Note <strong>human activities</strong> and <strong>species observed</strong>.</li>
+        <li>Check the <strong>date, time, and weather</strong> for each observation.</li>
+        <li>Connect and manage a <strong>Bluetooth device</strong>, such as a pump, for measurements.</li>
+      </ul>
+      <p>The goal is to provide a <strong>simple and practical tool</strong> to centralize all your field data, making analysis and project tracking easier.</p>
+    </div>
+
+
+
+    <h6>I want to see real-time information about the pump</h3>
+    <button id="connect-pump">Connect pump with Bluetooth</button>
+    <h6>I want to setup before pumping</h3>
+    <button id="show-data">Setup</button>
+    <h6>I want to fill in my field notebook after pumping</h3>
+    <button id="show-pump">Notebook</button>
+    <button id="contact">Contact</button>
+    <h6>I want to export my data</h3>
+    <button id="save-btn">Save data</button>
+  </div>
+
+  <div id="set-data-div">
+    <h3>Setup</h3>
+    <h6>Enter the location of the sampling site</h6>
+    <button id="geoloc-btn">Geolocalisation</button>
+    <div id="geoloc-container" style="display: none; flex-direction: column; gap: 10px; margin-top: 10px;">
+      <div id="location-display" style="text-align: center;">Latitude: <br>Longitude:</div>
+      <button id="valid-location">Validate geolocalisation</button>
+      <button id="manual-location">Enter manually</button>
+    </div>
+
+    
+    
+    
+    <h6>Before pumping, take pictures of the sampling site </h6>
+    <button id="take-photos-btn">Take photos of surroundings</button>
+    <p>Select the number of samplings</p>
+
+
+    
+    <div id="number-sampling-container">
+        <input type="number" id="number-sampling-input" max="100" min="1">
+    </div>
+    <button id="confirm">Confirm</button>
+    <button class="done data-done">Done</button>
+  </div>
+
+  <div id="set-pump-div">
+    <h3>Notebook</h3>
+    <h6>Setup the pump</h6>
+    <a href="https://arturzolich.com/citizen" target="_blank" rel="noopener noreferrer">
+        <button id="start-preparations">Start preparations</button>
+    </a>
+
+    <h6>Enter the beginning time of sampling</h6>
+    <button id="time-main">Time</button>
+    <div id="time-options" style="display: none; flex-direction: column; align-items: center; gap: 5px; margin-top: 10px;">
+      <button id="enter-manually">Enter manually</button>
+
+      <div id="manual-container">
+        <input type="datetime-local" id="manual-input">
+        <button id="manual-submit">Confirm</button>
+      </div>
+
+
+
+
+
+    </div>
+    <p id="time-display" style="margin-top: 10px; font-weight: bold; font-size: 16px; text-align: center;"></p>
+
+    <h6>Weather on the sampling site</h6>
+    <button id="get-weather">Get weather</button>
+
+    <h2>Manual informations</h2>
+
+    <p>Enter human activity</p>
+    <textarea placeholder="Human activity" id="human"></textarea>
+
+    <p>Enter species found</p>
+    <textarea placeholder="Species found" id="species"></textarea>
+
+    <h6>See the species recorded nearby</h6>
+    <button id="gbif-btn">Find species around</button>
+    <div id="query-text" style="margin-top: 10px; font-family: monospace; color: #333;"></div>
+    <pre id="gbif-output" style="margin-top: 10px;"></pre>
+    <button id="hide-species">Hide species</button>
+
+    <button class="done pump-done">Done</button>
+  </div>
+
+  <div id="contact-div">
+    <h3>Contact Us</h3>
+    <p>If you have any questions or feedback, please fill out the form below:</p>
+
+    <input type="text" id="contact-name" placeholder="Your Name" required>
+    <input type="email" id="contact-email" placeholder="Your Email" required>
+    <textarea id="contact-message" placeholder="Your Message" required></textarea>
+    <button id="contact-submit">Send Message</button>
+  </div>
+
+
+  <script src="script.js"></script>
+  <script src="bluetooth.js"></script>
+</body>
+</html>
